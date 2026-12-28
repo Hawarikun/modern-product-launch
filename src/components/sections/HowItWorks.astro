@@ -1,0 +1,127 @@
+---
+import Button from '../ui/Button.astro';
+
+const steps = [
+  {
+    number: '01',
+    title: 'Get Started',
+    description: 'With our intuitive setup, you’re up and running in minutes.',
+  },
+  {
+    number: '02',
+    title: 'Customize and Configure',
+    description: 'Adapt Area to your specific requirements and preferences.',
+  },
+  {
+    number: '03',
+    title: 'Grow Your Business',
+    description: 'Make informed decisions to exceed your goals.',
+  },
+];
+---
+
+<section
+  id="how-to"
+  class="how-it-works container"
+  data-awwwards-section="how-it-works"
+  data-motion-role="stagger-group"
+>
+  <div class="how-it-works__head">
+    <h2 class="heading-1" data-motion-role="split-heading">Map Your Success</h2>
+    <Button label="Discover More" href="#contact" />
+  </div>
+
+  <div class="how-it-works__grid">
+    {
+      steps.map((step) => (
+        <article class="step-card">
+          <p class="step-card__number">{step.number}</p>
+          <div class="step-card__copy">
+            <h3 class="step-card__title">{step.title}</h3>
+            <p class="paragraph">{step.description}</p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .how-it-works {
+    border-top: 1px solid var(--color-divider);
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+    padding-top: 80px;
+    padding-bottom: 120px;
+  }
+
+  .how-it-works__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .how-it-works__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .step-card {
+    border-top: 1px solid var(--color-divider);
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    padding: 60px 30px 20px 0;
+    min-width: 240px;
+  }
+
+  .step-card__number {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 80px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--color-subtle);
+    font-variation-settings: 'opsz' 14;
+  }
+
+  .step-card__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .step-card__title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
+  }
+
+  @media (max-width: 799px) {
+    .how-it-works__head {
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    /* * Preserves horizontal 3-up card strip from Figma Mobile 1:456 without page overflow */
+    .how-it-works__grid {
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+    }
+
+    .step-card {
+      flex: 0 0 240px;
+    }
+
+    .step-card__number {
+      font-size: 64px;
+    }
+  }
+</style>

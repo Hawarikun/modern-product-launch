@@ -1,0 +1,188 @@
+---
+const benefits = [
+  {
+    icon: '/assets/icons/cable.svg',
+    title: 'Amplify Insights',
+    description:
+      'Unlock data-driven decisions with comprehensive analytics, revealing key opportunities for strategic regional growth.',
+    wideRightPad: false,
+  },
+  {
+    icon: '/assets/icons/earth.svg',
+    title: 'Control Your Global Presence',
+    description:
+      'Manage and track satellite offices, ensuring consistent performance and streamlined operations everywhere.',
+    wideRightPad: false,
+  },
+  {
+    icon: '/assets/icons/account.svg',
+    title: 'Remove Language Barriers',
+    description:
+      'Adapt to diverse markets with built-in localization for clear communication and enhanced user experience.',
+    wideRightPad: true,
+  },
+  {
+    icon: '/assets/icons/chart.svg',
+    title: 'Visualize Growth',
+    description:
+      'Generate precise, visually compelling reports that illustrate your growth trajectories across all regions.',
+    wideRightPad: true,
+  },
+];
+---
+
+<section
+  id="benefits"
+  class="benefits container"
+  data-awwwards-section="benefits"
+  data-motion-role="reveal-block"
+>
+  <div class="benefits__header-block">
+    <div class="benefits__intro">
+      <p class="eyebrow">Benefits</p>
+      <h2 class="heading-1" data-motion-role="split-heading">We’ve cracked the code.</h2>
+      <p class="paragraph">Area provides real insights, without the data overload.</p>
+    </div>
+
+    <div class="benefits__grid" data-motion-role="stagger-group">
+      {
+        benefits.map((item) => (
+          <article class={`benefit-card ${item.wideRightPad ? 'benefit-card--wide-pad' : ''}`}>
+            <img
+              class="benefit-card__icon"
+              src={item.icon}
+              alt=""
+              width="24"
+              height="24"
+              loading="lazy"
+            />
+            <div class="benefit-card__copy">
+              <h3 class="benefit-card__title">{item.title}</h3>
+              <p class="paragraph">{item.description}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="benefits__media media-frame" data-motion-role="parallax-media">
+    <img
+      src="/assets/images/benefits-mountain.webp"
+      alt="Scenic mountain range representing regional landscape data"
+      width="1200"
+      height="620"
+      loading="lazy"
+    />
+  </div>
+</section>
+
+<style>
+  .benefits {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 120px;
+  }
+
+  .benefits__header-block {
+    border-top: 0.5px solid var(--color-divider);
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    padding-top: 80px;
+    padding-bottom: 60px;
+  }
+
+  .benefits__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    padding-right: 400px;
+  }
+
+  .benefits__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding-top: 40px;
+  }
+
+  .benefit-card {
+    border-top: 1px solid var(--color-divider);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 40px 20px 40px 0;
+  }
+
+  .benefit-card--wide-pad {
+    padding-right: 40px;
+  }
+
+  .benefit-card__icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .benefit-card__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .benefit-card__title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
+  }
+
+  .benefits__media {
+    width: 100%;
+    height: 620px;
+    border-radius: var(--radius-card);
+  }
+
+  .benefits__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 1279px) {
+    .benefits__intro {
+      padding-right: 200px;
+    }
+
+    .benefits__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .benefits__media {
+      height: 600px;
+    }
+  }
+
+  @media (max-width: 799px) {
+    .benefits__intro {
+      gap: 30px;
+      padding-right: 0;
+    }
+
+    .benefits__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .benefit-card,
+    .benefit-card--wide-pad {
+      padding-right: 0;
+    }
+
+    .benefits__media {
+      height: 600px;
+    }
+  }
+</style>

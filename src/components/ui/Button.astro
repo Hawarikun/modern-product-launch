@@ -1,0 +1,47 @@
+---
+interface Props {
+  label?: string;
+  href?: string;
+  target?: string;
+  class?: string;
+}
+
+const {
+  label = 'Discover More',
+  href = '#specifications',
+  target,
+  class: className = '',
+} = Astro.props;
+
+const rel = target === '_blank' ? 'noopener noreferrer' : undefined;
+---
+
+<a class={`btn-primary ${className}`.trim()} href={href} target={target} rel={rel}>
+  <span>{label}</span>
+</a>
+
+<style>
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 22px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent-soft);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.4;
+    letter-spacing: -0.025em;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    font-variation-settings: 'opsz' 14;
+    transition: background-color 180ms ease;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-mid-green);
+  }
+</style>

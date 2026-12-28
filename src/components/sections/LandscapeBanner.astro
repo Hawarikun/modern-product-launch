@@ -1,0 +1,45 @@
+---
+---
+
+<section
+  class="landscape container"
+  aria-label="Winding path mountain landscape showcase"
+  data-awwwards-section="landscape-banner"
+  data-motion-role="parallax-media"
+>
+  <div class="landscape__media media-frame">
+    <img
+      src="/assets/images/landscape-winding-path.webp"
+      alt="Winding path ascending a vibrant green mountain landscape"
+      width="1200"
+      height="664"
+      loading="lazy"
+    />
+  </div>
+</section>
+
+<style>
+  .landscape {
+    padding-bottom: 40px;
+  }
+
+  .landscape__media {
+    width: 100%;
+    aspect-ratio: 1120 / 620;
+    max-height: 830.357px;
+    border-radius: var(--radius-card);
+  }
+
+  .landscape__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 799px) {
+    .landscape__media {
+      aspect-ratio: auto;
+      height: 600px;
+    }
+  }
+</style>

@@ -1,0 +1,236 @@
+---
+import Button from '../ui/Button.astro';
+
+const areaRows = [
+  { icon: '/assets/icons/check-accent.svg', alt: 'Included', label: 'Ultra-fast browsing' },
+  { icon: '/assets/icons/check-accent.svg', alt: 'Included', label: 'Advanced AI insights' },
+  { icon: '/assets/icons/check-accent.svg', alt: 'Included', label: 'Seamless integration' },
+  { icon: '/assets/icons/check-accent.svg', alt: 'Included', label: 'Advanced AI insights' },
+  { icon: '/assets/icons/check-accent.svg', alt: 'Included', label: 'Ultra-fast browsing' },
+  { icon: '/assets/icons/check-accent.svg', alt: 'Included', label: 'Full UTF-8 support' },
+];
+
+const webSurgeRows = [
+  { icon: '/assets/icons/check-muted.svg', alt: 'Included', label: 'Fast browsing' },
+  { icon: '/assets/icons/check-muted.svg', alt: 'Included', label: 'Basic AI recommendations' },
+  { icon: '/assets/icons/check-muted.svg', alt: 'Included', label: 'Restricts customization' },
+  { icon: '/assets/icons/close.svg', alt: 'Not included', label: 'Basic AI insights' },
+  { icon: '/assets/icons/check-muted.svg', alt: 'Included', label: 'Fast browsing' },
+  { icon: '/assets/icons/close.svg', alt: 'Not included', label: 'Potential display errors' },
+];
+
+const hyperViewRows = [
+  { icon: '/assets/icons/close.svg', alt: 'Not included', label: 'Moderate speeds' },
+  { icon: '/assets/icons/close.svg', alt: 'Not included', label: 'No AI assistance' },
+  { icon: '/assets/icons/close.svg', alt: 'Not included', label: 'Steep learning curve' },
+  { icon: '/assets/icons/close.svg', alt: 'Not included', label: 'No AI assistance' },
+  { icon: '/assets/icons/close.svg', alt: 'Not included', label: 'Moderate speeds' },
+  { icon: '/assets/icons/close.svg', alt: 'Not included', label: 'Partial UTF-8 support' },
+];
+---
+
+<section
+  id="specifications"
+  class="specs container"
+  data-awwwards-section="specifications"
+  data-motion-role="table-compare"
+>
+  <div class="specs__intro">
+    <div class="specs__intro-inner">
+      <p class="eyebrow">Specs</p>
+      <h2 class="heading-1" data-motion-role="split-heading">Why Choose Area?</h2>
+      <p class="paragraph">
+        You need a solution that keeps up. That’s why we developed Area. A developer-friendly
+        approach to streamline your business.
+      </p>
+      <Button label="Discover More" href="#how-to" />
+    </div>
+  </div>
+
+  <!-- * Horizontal scroll container avoids document overflow on narrow mobile viewports -->
+  <div class="specs__scroll" role="region" aria-label="Product comparison table">
+    <div class="specs__table">
+      <section class="specs__col specs__col--featured" aria-label="Area features">
+        <div class="specs__col-head specs__col-head--area">
+          <span>Area</span>
+        </div>
+        {
+          areaRows.map((row) => (
+            <div class="specs__cell">
+              <img src={row.icon} alt={row.alt} width="14" height="14" loading="lazy" />
+              <span>{row.label}</span>
+            </div>
+          ))
+        }
+      </section>
+
+      <section class="specs__col" aria-label="WebSurge features">
+        <div class="specs__col-head specs__col-head--websurge">
+          <span>WebSurge</span>
+        </div>
+        {
+          webSurgeRows.map((row) => (
+            <div class="specs__cell">
+              <img src={row.icon} alt={row.alt} width="14" height="14" loading="lazy" />
+              <span>{row.label}</span>
+            </div>
+          ))
+        }
+      </section>
+
+      <section class="specs__col specs__col--bordered-cells" aria-label="HyperView features">
+        <div class="specs__col-head specs__col-head--hyperview">
+          <span>HyperView</span>
+        </div>
+        {
+          hyperViewRows.map((row) => (
+            <div class="specs__cell">
+              <img src={row.icon} alt={row.alt} width="14" height="14" loading="lazy" />
+              <span>{row.label}</span>
+            </div>
+          ))
+        }
+      </section>
+    </div>
+  </div>
+</section>
+
+<style>
+  .specs {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-bottom: 120px;
+  }
+
+  .specs__intro {
+    border-top: 1px solid var(--color-subtle);
+    padding: 80px 240px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .specs__intro-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    text-align: center;
+    width: 100%;
+  }
+
+  .specs__scroll {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-radius: var(--radius-table);
+  }
+
+  .specs__table {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(200px, 1fr));
+    width: 100%;
+    align-items: start;
+  }
+
+  .specs__col {
+    display: flex;
+    flex-direction: column;
+    min-width: 200px;
+  }
+
+  .specs__col--featured {
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-table);
+    box-shadow: var(--shadow-table-card);
+    overflow: hidden;
+  }
+
+  .specs__col-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    height: 96px;
+    padding: 40px 30px;
+    border-bottom: 1px solid var(--color-subtle);
+    white-space: nowrap;
+  }
+
+  .specs__col-head--area {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 25.714px;
+    line-height: 1.2;
+    letter-spacing: -0.08em;
+    color: var(--color-ink);
+    font-variation-settings: 'opsz' 14;
+  }
+
+  .specs__col-head--websurge {
+    font-family: var(--font-rethink);
+    font-weight: 500;
+    font-size: 22.857px;
+    line-height: 1.2;
+    letter-spacing: -0.08em;
+    color: var(--color-muted);
+  }
+
+  .specs__col-head--hyperview {
+    font-family: var(--font-reddit);
+    font-weight: 500;
+    font-size: 21.654px;
+    line-height: 1.2;
+    letter-spacing: -0.08em;
+    color: var(--color-muted);
+  }
+
+  .specs__cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 32px 30px;
+    border-bottom: 0.5px solid var(--color-divider);
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+
+  .specs__cell img {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .specs__col--bordered-cells .specs__cell {
+    border-left: 0.5px solid var(--color-divider);
+  }
+
+  .specs__col--bordered-cells .specs__cell:last-child {
+    border-bottom: 0;
+  }
+
+  @media (max-width: 1279px) {
+    .specs__intro {
+      padding: 80px;
+    }
+
+    .specs__cell {
+      padding: 31px 24px;
+    }
+  }
+
+  @media (max-width: 799px) {
+    .specs__intro {
+      padding: 80px 0;
+    }
+
+    .specs__intro-inner {
+      gap: 30px;
+    }
+  }
+</style>

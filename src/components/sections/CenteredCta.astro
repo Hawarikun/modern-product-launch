@@ -1,0 +1,40 @@
+---
+import ButtonLinkout from '../ui/ButtonLinkout.astro';
+---
+
+<section
+  id="contact"
+  class="cta container"
+  data-awwwards-section="centered-cta"
+  data-motion-role="cta-block"
+>
+  <h2 class="heading-1" data-motion-role="split-heading">Connect with us</h2>
+  <p class="paragraph">
+    Schedule a quick call to learn how Area can turn your regional data into a powerful advantage.
+  </p>
+  <ButtonLinkout label="Learn More" href="#contact" fullWidth={true} />
+</section>
+
+<style>
+  .cta {
+    border-top: 0.5px solid var(--color-divider);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 120px 300px;
+    text-align: center;
+  }
+
+  @media (max-width: 1279px) {
+    .cta {
+      padding: 120px 100px;
+    }
+  }
+
+  @media (max-width: 799px) {
+    .cta {
+      padding: 120px var(--gutter-mobile);
+    }
+  }
+</style>

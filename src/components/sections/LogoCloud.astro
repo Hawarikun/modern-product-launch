@@ -1,0 +1,81 @@
+---
+const logos = [
+  { src: '/assets/images/logo-1.webp', alt: 'Partner logo 1', isSixth: false },
+  { src: '/assets/images/logo-2.webp', alt: 'Partner logo 2', isSixth: false },
+  { src: '/assets/images/logo-3.webp', alt: 'Partner logo 3', isSixth: false },
+  { src: '/assets/images/logo-4.webp', alt: 'Partner logo 4', isSixth: false },
+  { src: '/assets/images/logo-5.webp', alt: 'Partner logo 5', isSixth: false },
+  { src: '/assets/images/logo-6.webp', alt: 'Partner logo 6', isSixth: true },
+];
+---
+
+<section
+  class="logo-cloud container"
+  aria-label="Trusted partners"
+  data-awwwards-section="logo-cloud"
+  data-motion-role="stagger-group"
+>
+  <p class="paragraph logo-cloud__label">Trusted by:</p>
+  <div class="logo-cloud__row">
+    {
+      logos.map((logo) => (
+        <div class={`logo-cloud__item ${logo.isSixth ? 'logo-cloud__item--compact' : ''}`}>
+          <img src={logo.src} alt={logo.alt} width="114" height="44" loading="lazy" />
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .logo-cloud {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding-block: 50px;
+  }
+
+  .logo-cloud__label {
+    width: 100%;
+  }
+
+  .logo-cloud__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 20px 40px;
+    width: 100%;
+  }
+
+  .logo-cloud__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 154px;
+    height: 84px;
+    padding: 20px;
+    flex-shrink: 0;
+  }
+
+  .logo-cloud__item--compact {
+    width: 150px;
+    height: 81.818px;
+  }
+
+  .logo-cloud__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: exclusion;
+    opacity: 0.6;
+  }
+
+  @media (max-width: 1279px) {
+    .logo-cloud__item {
+      width: 150px;
+      height: 81.818px;
+    }
+  }
+</style>

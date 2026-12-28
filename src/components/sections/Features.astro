@@ -1,0 +1,167 @@
+---
+import Button from '../ui/Button.astro';
+
+const features = [
+  {
+    index: '01',
+    text: 'Spot Trends in Seconds: No more digging through numbers.',
+  },
+  {
+    index: '02',
+    text: 'Get Everyone on the Same Page: Share easy-to-understand reports with your team.',
+  },
+  {
+    index: '03',
+    text: 'Make Presentations Pop: Interactive maps and dashboards keep your audience engaged.',
+  },
+  {
+    index: '04',
+    text: 'Your Global Snapshot: Get a quick, clear overview of your entire operation.',
+  },
+];
+---
+
+<section class="features container" data-awwwards-section="features">
+  <div class="features__content">
+    <div class="features__title-group">
+      <h2 class="heading-1" data-motion-role="split-heading">See the Big Picture</h2>
+      <p class="paragraph">
+        Area turns your data into clear, vibrant visuals that show you exactly what's happening in
+        each region.
+      </p>
+    </div>
+
+    <div class="features__list" data-motion-role="stagger-group">
+      {
+        features.map((item) => (
+          <div class="features__item">
+            <span class="features__index">{item.index}</span>
+            <p class="features__text">{item.text}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <Button label="Discover More" href="#specifications" />
+  </div>
+
+  <div class="features__media media-frame" data-motion-role="parallax-media">
+    <img
+      src="/assets/images/features-columns.webp"
+      alt="Three white cylindrical architectural columns against a warm cream background"
+      width="590"
+      height="711"
+      loading="lazy"
+    />
+  </div>
+</section>
+
+<style>
+  .features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 20px;
+    padding-bottom: 120px;
+  }
+
+  .features__content {
+    border-top: 1px solid var(--color-divider);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+    padding-top: 60px;
+    padding-bottom: 80px;
+  }
+
+  .features__title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-right: 80px;
+    width: 100%;
+  }
+
+  .features__list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .features__item {
+    border-top: 1px solid var(--color-divider);
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 20px 80px 20px 0;
+  }
+
+  .features__index {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+    color: var(--color-muted);
+    flex-shrink: 0;
+    font-variation-settings: 'opsz' 14;
+  }
+
+  .features__text {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+    color: var(--color-ink);
+    font-variation-settings: 'opsz' 14;
+  }
+
+  .features__media {
+    position: relative;
+    width: 100%;
+    height: 711px;
+    border-radius: var(--radius-card);
+  }
+
+  .features__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.06);
+    pointer-events: none;
+  }
+
+  .features__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 1279px) {
+    .features {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .features__media {
+      height: 744px;
+    }
+  }
+
+  @media (max-width: 799px) {
+    .features__content {
+      padding-bottom: 60px;
+    }
+
+    .features__title-group,
+    .features__item {
+      padding-right: 0;
+    }
+
+    .features__media {
+      height: 385px;
+    }
+  }
+</style>

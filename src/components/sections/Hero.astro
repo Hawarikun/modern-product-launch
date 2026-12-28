@@ -1,0 +1,258 @@
+---
+---
+
+<header class="hero container" data-awwwards-section="hero" data-motion-role="hero-container">
+  <h1 class="hero__title" data-motion-role="hero-title">Browse everything.</h1>
+
+  <div class="hero__stage" data-motion-role="hero-media">
+    <div class="hero__green-bg" aria-hidden="true"></div>
+
+    <!-- Desktop & Tablet iPad Frame -->
+    <div class="hero__clip hero__clip--tablet-up">
+      <div
+        class="device-ipad"
+        role="img"
+        aria-label="Visual chart illustrating a 78% increase in efficiency across 33 regions between 2021 and 2024, with clear upward trends year over year"
+      >
+        <div class="device-ipad__screen">
+          <img
+            src="/assets/images/hero-ipad-screen.webp"
+            alt="Data points on top of landscape"
+            width="870"
+            height="608"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile iPhone Frame (< 800px) -->
+    <div class="hero__clip hero__clip--mobile">
+      <div
+        class="device-iphone"
+        role="img"
+        aria-label="Mobile dashboard showing a 78% efficiency improvement across 33 regions between 2021 and 2024"
+      >
+        <div class="device-iphone__screen">
+          <img
+            class="device-iphone__layer"
+            src="/assets/images/hero-iphone-bg.webp"
+            alt="Data points on top of landscape"
+            width="250"
+            height="522"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <div class="device-iphone__scrim" aria-hidden="true"></div>
+          <img
+            class="device-iphone__layer"
+            src="/assets/images/hero-iphone-overlay.webp"
+            alt=""
+            width="250"
+            height="522"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <img
+            class="device-iphone__status"
+            src="/assets/icons/iphone-status-bar.svg"
+            alt=""
+            width="207"
+            height="22"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 240px;
+  }
+
+  .hero__title {
+    width: 100%;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 160px;
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+    color: var(--color-ink);
+    text-align: center;
+  }
+
+  .hero__stage {
+    position: relative;
+    width: 100%;
+  }
+
+  .hero__green-bg {
+    width: 100%;
+    height: 362px;
+    border-radius: var(--radius-card);
+    background-color: var(--color-mid-green);
+  }
+
+  /* * Clips the bottom of the elevated device frame flush with the 362px green backdrop */
+  .hero__clip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    border-bottom-left-radius: var(--radius-card);
+    border-bottom-right-radius: var(--radius-card);
+    pointer-events: none;
+  }
+
+  .hero__clip--tablet-up {
+    height: 503px;
+  }
+
+  .hero__clip--mobile {
+    display: none;
+  }
+
+  .device-ipad {
+    position: relative;
+    left: 50%;
+    transform: translateX(calc(-50% + 0.5px));
+    width: 907px;
+    height: 644px;
+    background-color: #000000;
+    border-top: 2px solid rgba(255, 255, 255, 0.5);
+    border-left: 2px solid rgba(255, 255, 255, 0.5);
+    border-right: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 24px;
+    box-shadow: var(--shadow-device-ipad);
+    overflow: hidden;
+  }
+
+  .device-ipad__screen {
+    position: absolute;
+    top: 16.5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 869.742px;
+    height: 607.439px;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: var(--color-surface-fallback);
+  }
+
+  .device-ipad__screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 1279px) {
+    .hero {
+      gap: 140px;
+    }
+
+    .hero__title {
+      font-size: 140px;
+      line-height: 0.8;
+    }
+
+    .hero__clip--tablet-up {
+      height: 422px;
+    }
+
+    .device-ipad {
+      transform: translateX(calc(-50% + 0.27px));
+      width: 676.548px;
+      height: 422.936px;
+      border-width: 1.492px;
+      border-color: var(--color-subtle);
+      border-bottom: 0;
+      border-radius: 17.902px 17.902px 0 0;
+      box-shadow: 0 -2.984px 14.918px rgba(0, 0, 0, 0.1);
+    }
+
+    .device-ipad__screen {
+      top: 12.31px;
+      width: 648.757px;
+      height: 453.1px;
+      border-radius: 11.935px;
+    }
+  }
+
+  @media (max-width: 799px) {
+    .hero {
+      gap: 120px;
+      padding-top: 42px;
+    }
+
+    .hero__title {
+      font-size: 76px;
+      line-height: 0.85;
+      letter-spacing: -0.045em;
+    }
+
+    .hero__clip--tablet-up {
+      display: none;
+    }
+
+    .hero__clip--mobile {
+      display: block;
+      height: 411px;
+    }
+
+    .device-iphone {
+      position: relative;
+      left: 50%;
+      transform: translateX(calc(-50% + 0.5px));
+      width: 270px;
+      height: 541.824px;
+      background-color: #000000;
+      border: 1px solid var(--color-subtle);
+      border-radius: 34.662px;
+      box-shadow: var(--shadow-device-iphone);
+      overflow: hidden;
+    }
+
+    .device-iphone__screen {
+      position: absolute;
+      top: 9.03px;
+      left: 9.95px;
+      right: 9.95px;
+      height: 521.757px;
+      border-radius: 27.365px;
+      overflow: hidden;
+      background-color: var(--color-surface-fallback);
+    }
+
+    .device-iphone__layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 27.365px;
+    }
+
+    .device-iphone__scrim {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.25);
+      border-radius: 27.365px;
+    }
+
+    .device-iphone__status {
+      position: absolute;
+      top: 8.06px;
+      left: 20.2px;
+      width: 207.243px;
+      height: 22.195px;
+      display: block;
+    }
+  }
+</style>

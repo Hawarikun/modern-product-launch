@@ -1,0 +1,76 @@
+---
+interface Props {
+  label?: string;
+  href?: string;
+  target?: string;
+  fullWidth?: boolean;
+  class?: string;
+}
+
+const {
+  label = 'Learn More',
+  href = '#contact',
+  target,
+  fullWidth = false,
+  class: className = '',
+} = Astro.props;
+
+const rel = target === '_blank' ? 'noopener noreferrer' : undefined;
+---
+
+<a
+  class={`btn-linkout ${fullWidth ? 'btn-linkout--full' : ''} ${className}`.trim()}
+  href={href}
+  target={target}
+  rel={rel}
+>
+  <span>{label}</span>
+  <span class="btn-linkout__arrow" aria-hidden="true">
+    <img src="/assets/icons/arrow-up-right.svg" alt="" width="6" height="6" />
+  </span>
+</a>
+
+<style>
+  .btn-linkout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 14px 22px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.4;
+    letter-spacing: -0.025em;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    font-variation-settings: 'opsz' 14;
+    transition: background-color 180ms ease;
+  }
+
+  .btn-linkout:hover {
+    background-color: var(--color-mid-green);
+  }
+
+  .btn-linkout--full {
+    width: 100%;
+  }
+
+  .btn-linkout__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 7px;
+    flex-shrink: 0;
+  }
+
+  .btn-linkout__arrow img {
+    width: 6px;
+    height: 6.011px;
+    display: block;
+  }
+</style>
