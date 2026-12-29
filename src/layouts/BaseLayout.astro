@@ -1,4 +1,7 @@
 ---
+import { ClientRouter } from 'astro:transitions';
+import PageLoader from '../components/ui/PageLoader.astro';
+import PageTransition from '../components/ui/PageTransition.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -28,8 +31,30 @@ const {
       href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Reddit+Mono:wght@500&family=Rethink+Sans:wght@500&family=Roboto+Mono:wght@400&display=swap"
     />
     <title>{title}</title>
+    <ClientRouter fallback="swap" />
+    <script is:inline>
+      (() => {
+        try {
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const seen = sessionStorage.getItem('area-loader-seen') === '1';
+          if (reduced || seen) {
+            document.documentElement.dataset.loaderSkip = 'true';
+          }
+        } catch {
+          document.documentElement.dataset.loaderSkip = 'true';
+        }
+      })();
+    </script>
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress__bar" data-scroll-progress></div>
+    </div>
+    <PageLoader />
+    <PageTransition transition:persist="page-transition" />
     <slot />
+    <script>
+      import '../scripts/motion';
+    </script>
   </body>
 </html>

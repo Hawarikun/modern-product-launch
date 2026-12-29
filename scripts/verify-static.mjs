@@ -2,16 +2,40 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const distHtmlPath = path.resolve('dist/index.html');
+const distContactPath = path.resolve('dist/contact/index.html');
+const packageJsonPath = path.resolve('package.json');
+
 if (!fs.existsSync(distHtmlPath)) {
   console.error('FAIL: dist/index.html missing. Run npm run build first.');
   process.exit(1);
 }
 
 const html = fs.readFileSync(distHtmlPath, 'utf8');
+const pkg = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'));
 const failures = [];
+
+if (!fs.existsSync(distContactPath)) {
+  failures.push('Missing built contact page: dist/contact/index.html');
+}
+
+if (!pkg.dependencies?.gsap || !pkg.dependencies?.lenis) {
+  failures.push('package.json must include both gsap and lenis');
+}
+
+if (pkg.dependencies?.['locomotive-scroll']) {
+  failures.push('package.json must not include locomotive-scroll alongside lenis');
+}
 
 if (html.includes('figma.com/api/mcp/asset')) {
   failures.push('Temporary Figma MCP asset URL found in built HTML');
+}
+
+if (!html.includes('<noscript>') || !html.includes('page-loader')) {
+  failures.push('Missing <noscript> fallback for .page-loader in built HTML');
+}
+
+if (!html.includes('data-page-transition')) {
+  failures.push('Missing page transition curtain hook in built HTML');
 }
 
 const h1Matches = html.match(/<h1\b[^>]*>/gi) ?? [];
@@ -39,19 +63,19 @@ for (const name of requiredSections) {
 }
 
 const requiredAssets = [
-  '/assets/images/hero-ipad-screen.png',
-  '/assets/images/hero-iphone-bg.png',
-  '/assets/images/hero-iphone-overlay.png',
-  '/assets/images/logo-1.png',
-  '/assets/images/logo-2.png',
-  '/assets/images/logo-3.png',
-  '/assets/images/logo-4.png',
-  '/assets/images/logo-5.png',
-  '/assets/images/logo-6.png',
-  '/assets/images/benefits-mountain.png',
-  '/assets/images/features-columns.png',
-  '/assets/images/testimonial-spheres.png',
-  '/assets/images/landscape-winding-path.png',
+  '/assets/images/hero-ipad-screen.webp',
+  '/assets/images/hero-iphone-bg.webp',
+  '/assets/images/hero-iphone-overlay.webp',
+  '/assets/images/logo-1.webp',
+  '/assets/images/logo-2.webp',
+  '/assets/images/logo-3.webp',
+  '/assets/images/logo-4.webp',
+  '/assets/images/logo-5.webp',
+  '/assets/images/logo-6.webp',
+  '/assets/images/benefits-mountain.webp',
+  '/assets/images/features-columns.webp',
+  '/assets/images/testimonial-spheres.webp',
+  '/assets/images/landscape-winding-path.webp',
   '/assets/icons/arrow-up-right.svg',
   '/assets/icons/menu.svg',
   '/assets/icons/iphone-status-bar.svg',
@@ -80,4 +104,6 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log('PASS: All static HTML, semantic, hook, and 24 local asset checks passed.');
+console.log(
+  'PASS: All static HTML, semantic, motion/transition hooks, contact route, and 24 local asset checks passed.'
+);

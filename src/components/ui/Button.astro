@@ -16,7 +16,7 @@ const {
 const rel = target === '_blank' ? 'noopener noreferrer' : undefined;
 ---
 
-<a class={`btn-primary ${className}`.trim()} href={href} target={target} rel={rel}>
+<a class={`btn-primary ${className}`.trim()} href={href} target={target} rel={rel} data-magnetic>
   <span>{label}</span>
 </a>
 
@@ -38,10 +38,17 @@ const rel = target === '_blank' ? 'noopener noreferrer' : undefined;
     white-space: nowrap;
     cursor: pointer;
     font-variation-settings: 'opsz' 14;
-    transition: background-color 180ms ease;
+    transition: background-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
+    will-change: transform;
   }
 
   .btn-primary:hover {
     background-color: var(--color-mid-green);
+    color: var(--color-on-accent);
+    box-shadow: 0 8px 20px rgba(72, 92, 17, 0.14);
+  }
+
+  .btn-primary:active {
+    opacity: 0.9;
   }
 </style>
