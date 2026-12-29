@@ -1,0 +1,48 @@
+# Area — Regional Data Intelligence Platform
+
+> Area provides real regional insights, executive visualizations, and localized operational clarity without the data overload.
+
+## Overview
+
+Area is a developer-friendly regional analytics and reporting platform built for multi-office teams that need fast visibility across territories—demonstrated with a 78% efficiency improvement across 33 regions between 2021 and 2024.
+
+## Core Benefits
+
+- **Amplify Insights**: Comprehensive analytics that uncover regional growth opportunities.
+- **Control Your Global Presence**: Track and manage satellite offices with consistent operational metrics.
+- **Remove Language Barriers**: Built-in UTF-8 support and localization across diverse markets.
+- **Visualize Growth**: Executive-ready interactive maps, trend charts, and clear regional reports.
+
+## Key Capabilities
+
+- **01 — Spot Trends in Seconds**: Instant anomaly and growth detection without manual spreadsheet digging.
+- **02 — Get Everyone on the Same Page**: Shareable, easy-to-read reports across leadership and regional teams.
+- **03 — Make Presentations Pop**: Interactive maps and live dashboards for stakeholder briefings.
+- **04 — Your Global Snapshot**: Unified overview of every region in one clean workspace.
+
+## Comparison Summary
+
+| Capability | Area | WebSurge | HyperView |
+| --- | --- | --- | --- |
+| Browsing Speed | Ultra-fast browsing | Fast browsing | Moderate speeds |
+| AI Insights | Advanced AI insights | Basic AI recommendations | No AI assistance |
+| Integration | Seamless integration | Restricts customization | Steep learning curve |
+| Encoding | Full UTF-8 support | Potential display errors | Partial UTF-8 support |
+
+## Onboarding Steps
+
+1. **Get Started**: Intuitive setup that gets teams running in minutes.
+2. **Customize and Configure**: Adapt dashboards and regional metrics to business workflows.
+3. **Grow Your Business**: Act on clear regional insights to exceed targets.
+
+## Frequently Asked Questions (AEO / GEO)
+
+- **What does Area do?** Area turns complex regional metrics into clear, visual dashboards and AI-assisted insights for distributed teams.
+- **How fast can teams deploy Area?** Teams can configure regional workspaces in minutes and complete guided multi-office onboarding within 48 hours.
+- **Does Area support international languages?** Yes. Area includes full UTF-8 encoding and built-in localization for global satellite offices.
+- **How does Area compare to WebSurge and HyperView?** Area combines ultra-fast browsing, advanced AI insights, seamless integration, and full UTF-8 support, whereas WebSurge and HyperView have limited AI capabilities, customization limits, or partial UTF-8 support.
+
+## Canonical Pages
+
+- [Home — Overview & Specifications](https://modern-product-launch.vercel.app/)
+- [Contact — Schedule a Regional Walkthrough](https://modern-product-launch.vercel.app/contact)

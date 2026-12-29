@@ -3,6 +3,7 @@ import path from 'node:path';
 
 const distHtmlPath = path.resolve('dist/index.html');
 const distContactPath = path.resolve('dist/contact/index.html');
+const distSitemapPath = path.resolve('dist/sitemap.xml');
 const packageJsonPath = path.resolve('package.json');
 
 if (!fs.existsSync(distHtmlPath)) {
@@ -11,11 +12,16 @@ if (!fs.existsSync(distHtmlPath)) {
 }
 
 const html = fs.readFileSync(distHtmlPath, 'utf8');
+const contactHtml = fs.existsSync(distContactPath) ? fs.readFileSync(distContactPath, 'utf8') : '';
 const pkg = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'));
 const failures = [];
 
 if (!fs.existsSync(distContactPath)) {
   failures.push('Missing built contact page: dist/contact/index.html');
+}
+
+if (!fs.existsSync(distSitemapPath) || fs.statSync(distSitemapPath).size === 0) {
+  failures.push('Missing or empty built sitemap: dist/sitemap.xml');
 }
 
 if (!pkg.dependencies?.gsap || !pkg.dependencies?.lenis) {
@@ -24,6 +30,29 @@ if (!pkg.dependencies?.gsap || !pkg.dependencies?.lenis) {
 
 if (pkg.dependencies?.['locomotive-scroll']) {
   failures.push('package.json must not include locomotive-scroll alongside lenis');
+}
+
+// Favicon & Webclip SVG checks
+const faviconSvgPath = path.resolve('public/favicon.svg');
+if (!fs.existsSync(faviconSvgPath) || fs.statSync(faviconSvgPath).size === 0) {
+  failures.push('Missing or empty public/favicon.svg');
+} else {
+  const faviconSvg = fs.readFileSync(faviconSvgPath, 'utf8');
+  if (faviconSvg.includes('M50.4 78.5')) {
+    failures.push('public/favicon.svg still uses the default Astro rocket logo');
+  }
+}
+
+for (const publicAsset of [
+  'public/webclip.svg',
+  'public/site.webmanifest',
+  'public/robots.txt',
+  'public/llms.txt',
+]) {
+  const fullPath = path.resolve(publicAsset);
+  if (!fs.existsSync(fullPath) || fs.statSync(fullPath).size === 0) {
+    failures.push(`Missing or empty required SEO/icon asset: ${publicAsset}`);
+  }
 }
 
 if (html.includes('figma.com/api/mcp/asset')) {
@@ -36,6 +65,48 @@ if (!html.includes('<noscript>') || !html.includes('page-loader')) {
 
 if (!html.includes('data-page-transition')) {
   failures.push('Missing page transition curtain hook in built HTML');
+}
+
+// SEO / AEO / GEO / AIO checks across built pages
+const requiredHeadHooks = [
+  'rel="canonical"',
+  'property="og:title"',
+  'property="og:description"',
+  'property="og:image"',
+  'name="twitter:card"',
+  'application/ld+json',
+  'rel="apple-touch-icon" href="/webclip.svg"',
+  'rel="manifest" href="/site.webmanifest"',
+  'href="/llms.txt"',
+];
+
+for (const [pageLabel, pageHtml] of [
+  ['dist/index.html', html],
+  ['dist/contact/index.html', contactHtml],
+]) {
+  if (!pageHtml) continue;
+  for (const hook of requiredHeadHooks) {
+    if (!pageHtml.includes(hook)) {
+      failures.push(`${pageLabel} missing SEO/AEO/GEO hook: ${hook}`);
+    }
+  }
+}
+
+if (!html.includes('"@type":"FAQPage"')) {
+  failures.push('dist/index.html missing FAQPage JSON-LD schema for AEO/GEO');
+}
+
+// Image alt + title checks for all content .webp images (excluding decorative aria-hidden overlays)
+const imgTags = html.match(/<img\b[^>]*>/gi) ?? [];
+for (const tag of imgTags) {
+  if (!tag.includes('.webp')) continue;
+  if (tag.includes('aria-hidden="true"')) continue;
+  if (!/\balt="[^"]+"/i.test(tag)) {
+    failures.push(`Content .webp <img> missing non-empty alt attribute: ${tag}`);
+  }
+  if (!/\btitle="[^"]+"/i.test(tag)) {
+    failures.push(`Content .webp <img> missing non-empty title attribute: ${tag}`);
+  }
 }
 
 const h1Matches = html.match(/<h1\b[^>]*>/gi) ?? [];
@@ -105,5 +176,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-  'PASS: All static HTML, semantic, motion/transition hooks, contact route, and 24 local asset checks passed.'
+  'PASS: All static HTML, semantic, SEO/AEO/GEO/AIO, SVG favicon/webclip, image alt/title, motion hooks, and 24 local asset checks passed.'
 );

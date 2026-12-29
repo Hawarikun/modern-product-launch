@@ -1,0 +1,23 @@
+{
+  "name": "Area — Regional Intelligence Platform",
+  "short_name": "Area",
+  "description": "Area provides real regional insights, AI-assisted analytics, and executive reporting without the data overload.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#485c11",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/webclip.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable any"
+    }
+  ]
+}

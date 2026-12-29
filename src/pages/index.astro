@@ -11,9 +11,89 @@ import HowItWorks from '../components/sections/HowItWorks.astro';
 import LandscapeBanner from '../components/sections/LandscapeBanner.astro';
 import CenteredCta from '../components/sections/CenteredCta.astro';
 import Footer from '../components/sections/Footer.astro';
+
+const siteBase = (Astro.site?.toString() ?? 'https://modern-product-launch.vercel.app').replace(
+  /\/$/,
+  ''
+);
+
+const homeJsonLd = [
+  {
+    '@type': 'WebPage',
+    '@id': `${siteBase}/#webpage`,
+    url: `${siteBase}/`,
+    name: 'Area — Regional Data Intelligence & Modern Analytics Platform',
+    isPartOf: { '@id': `${siteBase}/#website` },
+    about: { '@id': `${siteBase}/#software` },
+    primaryImageOfPage: `${siteBase}/assets/images/hero-ipad-screen.webp`,
+    description:
+      'Area turns complex regional metrics into clear, vibrant visualizations with AI insights, seamless integration, and full UTF-8 support.',
+  },
+  {
+    '@type': 'SoftwareApplication',
+    '@id': `${siteBase}/#software`,
+    name: 'Area',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web, iPadOS, iOS',
+    description:
+      'Developer-friendly regional analytics platform featuring ultra-fast browsing, advanced AI insights, multi-region tracking, and full UTF-8 localization.',
+    featureList: [
+      'Ultra-fast regional data browsing',
+      'Advanced AI insights without data overload',
+      'Global satellite office performance control',
+      'Full UTF-8 localization support',
+      'Interactive presentation-ready maps and reports',
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${siteBase}/#faq`,
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What does Area do for regional teams?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Area turns regional operational data into clear visual dashboards, helping teams spot trends in seconds, align satellite offices, and share presentation-ready reports without data overload.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How does Area compare to WebSurge and HyperView?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Area delivers ultra-fast browsing, advanced AI insights, seamless integration, and full UTF-8 support, whereas WebSurge restricts customization with basic AI and HyperView lacks AI assistance and full UTF-8 support.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How quickly can an organization get started with Area?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Teams can set up Area in minutes, customize regional metrics to match their workflows, and begin making data-backed regional growth decisions immediately.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Does Area support international languages and encodings?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. Area includes built-in localization and full UTF-8 support so multi-region teams avoid display errors across diverse markets.',
+        },
+      },
+    ],
+  },
+];
 ---
 
-<BaseLayout>
+<BaseLayout
+  title="Area — Regional Data Intelligence & Modern Analytics Platform"
+  description="Area provides real regional insights without the data overload. Track 33+ regions with ultra-fast browsing, AI analytics, and full UTF-8 localization."
+  canonicalPath="/"
+  ogImage="/assets/images/benefits-mountain.webp"
+  ogImageAlt="Area regional analytics showcase set against a panoramic mountain range"
+  jsonLd={homeJsonLd}
+>
   <Navigation />
   <Hero />
   <main id="main-content">

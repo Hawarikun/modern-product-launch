@@ -1,11 +1,41 @@
 ---
 const logos = [
-  { src: '/assets/images/logo-1.webp', alt: 'Partner logo 1', isSixth: false },
-  { src: '/assets/images/logo-2.webp', alt: 'Partner logo 2', isSixth: false },
-  { src: '/assets/images/logo-3.webp', alt: 'Partner logo 3', isSixth: false },
-  { src: '/assets/images/logo-4.webp', alt: 'Partner logo 4', isSixth: false },
-  { src: '/assets/images/logo-5.webp', alt: 'Partner logo 5', isSixth: false },
-  { src: '/assets/images/logo-6.webp', alt: 'Partner logo 6', isSixth: true },
+  {
+    src: '/assets/images/logo-1.webp',
+    alt: 'Trusted partner emblem 1 — global operations client',
+    title: 'Area Trusted Partner 01',
+    isSixth: false,
+  },
+  {
+    src: '/assets/images/logo-2.webp',
+    alt: 'Trusted partner emblem 2 — regional enterprise client',
+    title: 'Area Trusted Partner 02',
+    isSixth: false,
+  },
+  {
+    src: '/assets/images/logo-3.webp',
+    alt: 'Trusted partner emblem 3 — multi-office organization',
+    title: 'Area Trusted Partner 03',
+    isSixth: false,
+  },
+  {
+    src: '/assets/images/logo-4.webp',
+    alt: 'Trusted partner emblem 4 — international logistics group',
+    title: 'Area Trusted Partner 04',
+    isSixth: false,
+  },
+  {
+    src: '/assets/images/logo-5.webp',
+    alt: 'Trusted partner emblem 5 — data-driven enterprise team',
+    title: 'Area Trusted Partner 05',
+    isSixth: false,
+  },
+  {
+    src: '/assets/images/logo-6.webp',
+    alt: 'Trusted partner emblem 6 — regional analytics customer',
+    title: 'Area Trusted Partner 06',
+    isSixth: true,
+  },
 ];
 ---
 
@@ -20,7 +50,14 @@ const logos = [
     {
       logos.map((logo) => (
         <div class={`logo-cloud__item ${logo.isSixth ? 'logo-cloud__item--compact' : ''}`}>
-          <img src={logo.src} alt={logo.alt} width="114" height="44" loading="lazy" />
+          <img
+            src={logo.src}
+            alt={logo.alt}
+            title={logo.title}
+            width="114"
+            height="44"
+            loading="lazy"
+          />
         </div>
       ))
     }

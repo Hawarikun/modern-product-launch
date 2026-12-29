@@ -57,7 +57,14 @@ const hyperViewRows = [
         {
           areaRows.map((row) => (
             <div class="specs__cell">
-              <img src={row.icon} alt={row.alt} width="14" height="14" loading="lazy" />
+              <img
+                src={row.icon}
+                alt={row.alt}
+                title={`${row.alt}: ${row.label}`}
+                width="14"
+                height="14"
+                loading="lazy"
+              />
               <span>{row.label}</span>
             </div>
           ))
@@ -71,7 +78,14 @@ const hyperViewRows = [
         {
           webSurgeRows.map((row) => (
             <div class="specs__cell">
-              <img src={row.icon} alt={row.alt} width="14" height="14" loading="lazy" />
+              <img
+                src={row.icon}
+                alt={row.alt}
+                title={`${row.alt}: ${row.label}`}
+                width="14"
+                height="14"
+                loading="lazy"
+              />
               <span>{row.label}</span>
             </div>
           ))
@@ -85,7 +99,14 @@ const hyperViewRows = [
         {
           hyperViewRows.map((row) => (
             <div class="specs__cell">
-              <img src={row.icon} alt={row.alt} width="14" height="14" loading="lazy" />
+              <img
+                src={row.icon}
+                alt={row.alt}
+                title={`${row.alt}: ${row.label}`}
+                width="14"
+                height="14"
+                loading="lazy"
+              />
               <span>{row.label}</span>
             </div>
           ))

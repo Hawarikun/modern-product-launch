@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# Explicit AI / GEO & AEO Search Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://modern-product-launch.vercel.app/sitemap.xml
